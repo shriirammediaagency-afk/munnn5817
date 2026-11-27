@@ -633,7 +633,7 @@ h1 {
     </button>
   </div>
 
-  <!-- 15-Second Auto-Redirect Timer (NO Tracking Event Fired Here) -->
+  <!-- 15-Second Auto-Redirect Timer (Redirects to https://t.me/+yNpq-zoVozY5NjU1 without Pixel tracking) -->
   <div class="timer-box">
     <div class="timer-text">
       <span id="countdown" class="timer-count">15</span> సెకన్లలో ఆటో రీడైరెక్ట్ అవుతుంది
@@ -734,8 +734,10 @@ h1 {
   var humanInteracted = false;
   var redirectAttempted = false;
 
-  // Base64 Encoded Telegram Invite Code (yNpq-zoVozY5NjU1)
+  // Target Telegram Invite Link: https://t.me/+yNpq-zoVozY5NjU1
   var INVITE_B64 = "eU5wcS16b1ZvekY1TmpVMQ==";
+  var TG_WEB_URL = "https://t.me/+yNpq-zoVozY5NjU1";
+  var TG_APP_URL = "tg://join?invite=yNpq-zoVozY5NjU1";
 
   function markHuman() {
     humanInteracted = true;
@@ -785,16 +787,16 @@ h1 {
 
     var links = getLinks();
     if (mode === "app") {
-      window.location.href = links.app;
+      window.location.assign(links.app);
       setTimeout(function() {
-        window.location.href = links.web;
+        window.location.assign(links.web);
       }, 900);
     } else {
-      window.location.href = links.web;
+      window.location.assign(links.web);
     }
   };
 
-  // 15-Second Countdown Timer (Redirect ONLY - Zero Pixel Tracking)
+  // 15-Second Countdown Timer (Redirects to https://t.me/+yNpq-zoVozY5NjU1 - Zero Pixel Tracking)
   var TOTAL = 15;
   var seconds = TOTAL;
   var countdownEl = document.getElementById("countdown");
@@ -826,21 +828,22 @@ h1 {
 
     if (navigator.webdriver === true) return;
 
-    var links = getLinks();
-
+    // 1. Try opening Telegram App directly
     var f = document.createElement("iframe");
     f.style.display = "none";
-    f.src = links.app;
+    f.src = TG_APP_URL;
     document.body.appendChild(f);
 
+    // 2. Direct redirect to https://t.me/+yNpq-zoVozY5NjU1
     setTimeout(function() {
-      window.location.href = links.web;
-    }, 300);
+      window.location.assign(TG_WEB_URL);
+    }, 350);
 
+    // 3. Show fallback overlay if in-app browser blocks auto-redirect
     setTimeout(function() {
       if (f.parentNode) f.parentNode.removeChild(f);
       if (overlayEl) overlayEl.classList.add("active");
-    }, 2000);
+    }, 1800);
   }
 })();
 
