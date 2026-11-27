@@ -3,13 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <title>ట్రేడ్ విత్ మున్నాఫ్ - Trade with Munnaf</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <meta name="description" content="ఆర్థిక విద్య, మార్కెట్ ప్రాథమిక అంశాలు మరియు సంపద మానసిక స్థితిని నేర్చుకోవడానికి ట్రేడ్ విత్ మున్నాఫ్ ఉచిత టెలిగ్రామ్ ఛానెల్‌లో చేరండి.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <!-- Meta Pixel Code (Bot-Filtered PageView Only) -->
 <script>
@@ -24,9 +20,8 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 
 var isSuspiciousBot = (
   navigator.webdriver === true ||
-  /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent) ||
-  window.outerWidth === 0 ||
-  window.outerHeight === 0
+  /bot|crawl|spider|slurp|facebookexternalhit|mediapartners|headless|phantom|selenium|puppeteer|playwright|lighthouse/i.test(navigator.userAgent) ||
+  (window.outerWidth === 0 && window.outerHeight === 0)
 );
 
 if (!isSuspiciousBot) {
@@ -56,21 +51,27 @@ if (!isSuspiciousBot) {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  min-height: 100vh;
+html, body {
+  width: 100%;
+  min-height: 100%;
   background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+body {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--text-primary);
-  overflow-x: hidden;
+  padding: 12px;
   position: relative;
 }
 
+/* Lightweight GPU-Accelerated Ambient Glows */
 .bg-layer {
   position: fixed;
   inset: 0;
@@ -82,67 +83,35 @@ body {
 .bg-layer .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.4;
-  animation: orbFloat 12s ease-in-out infinite alternate;
+  filter: blur(65px);
+  opacity: 0.38;
 }
 
 .bg-layer .orb:nth-child(1) {
-  width: 300px; height: 300px;
-  background: radial-gradient(circle, rgba(212,175,55,0.25), transparent 70%);
-  top: -80px; left: -60px;
-  animation-duration: 14s;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(212,175,55,0.28), transparent 70%);
+  top: -70px; left: -50px;
 }
 
 .bg-layer .orb:nth-child(2) {
-  width: 250px; height: 250px;
-  background: radial-gradient(circle, rgba(246,226,122,0.15), transparent 70%);
-  bottom: -60px; right: -40px;
-  animation-duration: 10s;
-  animation-delay: -4s;
-}
-
-.bg-layer .orb:nth-child(3) {
-  width: 180px; height: 180px;
-  background: radial-gradient(circle, rgba(212,175,55,0.12), transparent 70%);
-  top: 50%; left: 60%;
-  animation-duration: 16s;
-  animation-delay: -8s;
-}
-
-@keyframes orbFloat {
-  0%   { transform: translate(0, 0) scale(1); }
-  50%  { transform: translate(30px, -20px) scale(1.1); }
-  100% { transform: translate(-20px, 30px) scale(0.95); }
-}
-
-#particles {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(246,226,122,0.16), transparent 70%);
+  bottom: -50px; right: -40px;
 }
 
 .wrapper {
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 430px;
-  margin: 20px;
+  max-width: 420px;
   background: linear-gradient(170deg, var(--bg-card-light), var(--bg-card));
-  border-radius: 28px;
-  padding: 34px 24px 28px;
+  border-radius: 26px;
+  padding: 30px 20px 24px;
   box-shadow:
-    0 25px 70px rgba(0,0,0,0.6),
+    0 22px 60px rgba(0,0,0,0.65),
     0 0 0 1px var(--border-subtle),
-    inset 0 1px 0 rgba(255,255,255,0.04);
+    inset 0 1px 0 rgba(255,255,255,0.05);
   text-align: center;
-  animation: cardEntry 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes cardEntry {
-  from { opacity: 0; transform: translateY(40px) scale(0.96); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .logo-wrap {
@@ -153,22 +122,12 @@ body {
 
 .logo-ring {
   position: absolute;
-  inset: -8px;
+  inset: -7px;
   border-radius: 50%;
   border: 2px solid transparent;
   border-top-color: var(--gold);
   border-right-color: var(--gold-light);
-  animation: ringRotate 3s linear infinite;
-}
-
-.logo-ring-inner {
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  border-bottom-color: rgba(212,175,55,0.4);
-  border-left-color: rgba(246,226,122,0.2);
-  animation: ringRotate 5s linear infinite reverse;
+  animation: ringRotate 3.5s linear infinite;
 }
 
 @keyframes ringRotate {
@@ -176,10 +135,10 @@ body {
 }
 
 .logo {
-  width: 110px;
-  height: 110px;
+  width: 104px;
+  height: 104px;
   border-radius: 50%;
-  padding: 5px;
+  padding: 4px;
   background: linear-gradient(135deg, var(--gold), var(--gold-light), var(--gold));
   position: relative;
   z-index: 2;
@@ -195,26 +154,26 @@ body {
 }
 
 h1 {
-  margin-top: 18px;
-  font-size: 26px;
-  font-weight: 700;
+  margin-top: 16px;
+  font-size: 25px;
+  font-weight: 800;
   background: linear-gradient(90deg, var(--gold-light), var(--gold));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.2px;
 }
 
 .tagline {
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--text-secondary);
-  margin-top: 5px;
-  font-weight: 400;
+  margin-top: 4px;
+  font-weight: 500;
 }
 
-/* ===== CTA BUTTONS (JS-Protected, No Direct BotHref) ===== */
+/* ===== CTA BUTTONS (Bot-Protected) ===== */
 .cta {
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .cta-btn-main {
@@ -223,57 +182,37 @@ h1 {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 13px 22px;
+  padding: 14px 20px;
   font-size: 14.5px;
   font-weight: 700;
   border: none;
-  border-radius: 12px;
+  border-radius: 13px;
   background: linear-gradient(135deg, var(--gold), var(--gold-light));
   color: var(--bg-deep);
   cursor: pointer;
-  box-shadow:
-    0 4px 16px var(--gold-glow),
-    0 1px 4px rgba(0,0,0,0.3);
-  transition: all 0.25s ease;
+  box-shadow: 0 5px 18px var(--gold-glow);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
-  animation: ctaPulse 2.2s ease-in-out infinite;
-}
-
-.cta-btn-main::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.4s ease;
-}
-
-.cta-btn-main:hover::after {
-  transform: translateX(100%);
-}
-
-.cta-btn-main:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 24px rgba(212,175,55,0.45);
+  animation: ctaPulse 2.4s ease-in-out infinite;
 }
 
 .cta-btn-main:active {
-  transform: translateY(0) scale(0.97);
+  transform: scale(0.97);
 }
 
 @keyframes ctaPulse {
   0%, 100% { box-shadow: 0 4px 16px var(--gold-glow); }
-  50%      { box-shadow: 0 4px 28px rgba(212,175,55,0.5), 0 0 0 6px rgba(212,175,55,0.08); }
+  50%      { box-shadow: 0 6px 26px rgba(212,175,55,0.52), 0 0 0 5px rgba(212,175,55,0.08); }
 }
 
 .cta-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
 }
 
-/* Honeypot Invisible Trap for Bots */
+/* Invisible Honeypot Trap for Scraper Bots */
 .hp-trap {
   position: absolute;
   left: -9999px;
@@ -285,33 +224,16 @@ h1 {
 
 /* ===== TIMER (No Tracking) ===== */
 .timer-box {
-  margin-top: 16px;
-  padding: 12px 16px;
-  background: rgba(212,175,55,0.07);
-  border: 1px dashed rgba(246,226,122,0.3);
+  margin-top: 15px;
+  padding: 11px 14px;
+  background: rgba(212,175,55,0.08);
+  border: 1px dashed rgba(246,226,122,0.32);
   border-radius: 12px;
-  position: relative;
-  overflow: hidden;
-}
-
-.timer-box::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(246,226,122,0.03), transparent);
-  animation: shimmer 2.5s ease-in-out infinite;
-}
-
-@keyframes shimmer {
-  0%, 100% { transform: translateX(-100%); }
-  50%      { transform: translateX(100%); }
 }
 
 .timer-text {
   font-size: 12px;
   color: var(--gold-light);
-  position: relative;
-  z-index: 1;
 }
 
 .timer-count {
@@ -320,21 +242,14 @@ h1 {
   color: #ffffff;
   display: inline-block;
   min-width: 18px;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.timer-count.tick {
-  transform: scale(1.3);
 }
 
 .timer-progress {
-  margin-top: 8px;
+  margin-top: 7px;
   height: 3px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.07);
   border-radius: 3px;
   overflow: hidden;
-  position: relative;
-  z-index: 1;
 }
 
 .timer-progress-bar {
@@ -342,23 +257,16 @@ h1 {
   background: linear-gradient(90deg, var(--gold), var(--gold-light));
   border-radius: 3px;
   transition: width 1s linear;
-  box-shadow: 0 0 6px var(--gold-glow);
 }
 
 /* ===== INFO BOX ===== */
 .info-box {
-  margin-top: 18px;
+  margin-top: 16px;
   background: rgba(255,255,255,0.03);
   border-radius: 14px;
-  padding: 14px 16px;
+  padding: 12px 14px;
   text-align: left;
   border: 1px solid var(--border-subtle);
-  animation: fadeSlideUp 0.6s 0.2s both;
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
 }
 
 .info-box ul {
@@ -372,7 +280,7 @@ h1 {
   font-size: 13px;
   padding: 6px 0;
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .info-box li + li {
@@ -384,7 +292,7 @@ h1 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(212,175,55,0.12);
+  background: rgba(212,175,55,0.14);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -410,21 +318,18 @@ h1 {
   padding: 11px 16px;
   font-size: 13px;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 11px;
   background: transparent;
   color: var(--gold-light);
   border: 1.5px solid var(--border-gold);
   cursor: pointer;
-  transition: all 0.25s ease;
 }
 
-.cta-btn-sec:hover {
-  background: rgba(212,175,55,0.08);
-  border-color: var(--gold);
-  transform: translateY(-1px);
+.cta-btn-sec:active {
+  background: rgba(212,175,55,0.1);
 }
 
-/* ===== TRUST ===== */
+/* ===== TRUST & DISCLAIMERS ===== */
 .trust {
   margin-top: 14px;
   font-size: 12px;
@@ -432,56 +337,42 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-}
-
-.trust-dots {
-  display: flex;
-  gap: 3px;
+  gap: 6px;
 }
 
 .trust-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--gold);
-  opacity: 0.6;
-  animation: dotPulse 1.5s ease-in-out infinite;
-}
-
-.trust-dot:nth-child(2) { animation-delay: 0.2s; }
-.trust-dot:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes dotPulse {
-  0%, 100% { opacity: 0.3; transform: scale(0.8); }
-  50%      { opacity: 1; transform: scale(1.1); }
+  display: inline-block;
 }
 
 .disclaimer {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 10px;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.6;
   opacity: 0.85;
 }
 
 .meta-disclaimer {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 9px;
+  padding-top: 9px;
   border-top: 1px dashed rgba(255,255,255,0.08);
   font-size: 9.5px;
   color: var(--text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
   opacity: 0.78;
 }
 
 .netad-btn {
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid rgba(255,255,255,0.04);
   font-size: 10px;
   color: var(--gold);
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 /* ===== REDIRECT OVERLAY ===== */
@@ -489,17 +380,17 @@ h1 {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(5, 12, 8, 0.92);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(5, 12, 8, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 30px;
+  padding: 24px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.3s ease;
 }
 
 .redirect-overlay.active {
@@ -511,34 +402,28 @@ h1 {
   text-align: center;
   max-width: 340px;
   width: 100%;
-  animation: overlayPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes overlayPop {
-  from { opacity: 0; transform: translateY(30px) scale(0.95); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .redirect-card .redirect-icon {
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--gold), var(--gold-light));
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 16px;
-  box-shadow: 0 6px 24px var(--gold-glow);
+  margin: 0 auto 14px;
+  box-shadow: 0 6px 22px var(--gold-glow);
 }
 
 .redirect-card .redirect-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   color: var(--bg-deep);
 }
 
 .redirect-card h2 {
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   color: #fff;
   margin-bottom: 6px;
@@ -547,8 +432,8 @@ h1 {
 .redirect-card p {
   font-size: 13px;
   color: var(--text-secondary);
-  margin-bottom: 20px;
-  line-height: 1.6;
+  margin-bottom: 18px;
+  line-height: 1.55;
 }
 
 .redirect-card .overlay-cta {
@@ -558,16 +443,14 @@ h1 {
   gap: 8px;
   width: 100%;
   padding: 13px 20px;
-  font-size: 15px;
+  font-size: 14.5px;
   font-weight: 700;
   border: none;
   border-radius: 12px;
   background: linear-gradient(135deg, var(--gold), var(--gold-light));
   color: var(--bg-deep);
   cursor: pointer;
-  box-shadow: 0 6px 28px var(--gold-glow);
-  transition: all 0.25s ease;
-  animation: ctaPulse 2.2s ease-in-out infinite;
+  box-shadow: 0 6px 24px var(--gold-glow);
 }
 
 .redirect-card .overlay-tg {
@@ -580,21 +463,11 @@ h1 {
   padding: 11px 16px;
   font-size: 13px;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 11px;
   background: transparent;
   color: var(--gold-light);
   border: 1.5px solid var(--border-gold);
   cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-@media (max-width: 460px) {
-  .wrapper {
-    margin: 12px;
-    padding: 28px 18px 24px;
-    border-radius: 22px;
-  }
-  h1 { font-size: 23px; }
 }
 </style>
 </head>
@@ -604,18 +477,18 @@ h1 {
 <div class="bg-layer" aria-hidden="true">
   <div class="orb"></div>
   <div class="orb"></div>
-  <div class="orb"></div>
 </div>
-
-<canvas id="particles" aria-hidden="true"></canvas>
 
 <div class="wrapper">
 
   <div class="logo-wrap">
     <div class="logo-ring"></div>
-    <div class="logo-ring-inner"></div>
     <div class="logo">
-      <img src="Munaaf.jpeg" alt="ట్రేడ్ విత్ మున్నాఫ్">
+      <img 
+        src="Munaaf.jpeg" 
+        alt="ట్రేడ్ విత్ మున్నాఫ్"
+        onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%230a1510%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23d4af37%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2226%22>MUNNAF</text></svg>';"
+      >
     </div>
   </div>
 
@@ -623,7 +496,7 @@ h1 {
   <div class="tagline">మరింత నేర్చుకోండి &bull; మరింత సంపాదించండి</div>
 
   <!-- Honeypot link for scraper bots -->
-  <a href="/bot-trap" rel="nofollow" class="hp-trap" tabindex="-1" aria-hidden="true">Join Channel</a>
+  <a href="/bot-trap" rel="nofollow" class="hp-trap" tabindex="-1" aria-hidden="true" onclick="triggerBotTrap(event)">Join Channel</a>
 
   <!-- Primary Protected CTA (Tracks Subscribe ONLY on real human click) -->
   <div class="cta">
@@ -681,12 +554,8 @@ h1 {
   </div>
 
   <div class="trust">
-    <span class="trust-dots">
-      <span class="trust-dot"></span>
-      <span class="trust-dot"></span>
-      <span class="trust-dot"></span>
-    </span>
-    భారతదేశవ్యాప్తంగా అభ్యాసకులచే విశ్వసించబడింది
+    <span class="trust-dot"></span>
+    <span>భారతదేశవ్యాప్తంగా అభ్యాసకులచే విశ్వసించబడింది</span>
   </div>
 
   <div class="disclaimer">
@@ -732,6 +601,7 @@ h1 {
 (function() {
   var pageLoadTime = Date.now();
   var humanInteracted = false;
+  var botFlagged = false;
   var redirectAttempted = false;
 
   // Target Telegram Invite Link: https://t.me/+yNpq-zoVozY5NjU1
@@ -743,10 +613,14 @@ h1 {
     humanInteracted = true;
   }
 
-  window.addEventListener("touchstart", markHuman, { passive: true });
-  window.addEventListener("mousemove", markHuman, { passive: true });
-  window.addEventListener("scroll", markHuman, { passive: true });
-  window.addEventListener("keydown", markHuman, { passive: true });
+  ["touchstart", "pointerdown", "mousemove", "scroll", "keydown"].forEach(function(evt) {
+    window.addEventListener(evt, markHuman, { once: true, passive: true });
+  });
+
+  window.triggerBotTrap = function(e) {
+    if (e) e.preventDefault();
+    botFlagged = true;
+  };
 
   function getLinks() {
     var code = atob(INVITE_B64);
@@ -763,20 +637,21 @@ h1 {
     var timeOnPage = Date.now() - pageLoadTime;
 
     if (
+      botFlagged ||
       navigator.webdriver === true ||
-      /bot|crawl|spider|slurp|facebookexternalhit|headless|phantom|selenium|puppeteer/i.test(navigator.userAgent)
+      /bot|crawl|spider|slurp|facebookexternalhit|headless|phantom|selenium|puppeteer|playwright/i.test(navigator.userAgent)
     ) {
       return false;
     }
 
     var isTrustedClick = e ? e.isTrusted !== false : false;
-    if (!isTrustedClick || (timeOnPage < 1200 && !humanInteracted)) {
+    if (!isTrustedClick || (timeOnPage < 900 && !humanInteracted)) {
       return false;
     }
 
     // Track Subscribe once per real user session
-    if (!sessionStorage.getItem("munnaf_verified_sub")) {
-      sessionStorage.setItem("munnaf_verified_sub", "1");
+    if (!sessionStorage.getItem("munnaf_ynpq_verified")) {
+      sessionStorage.setItem("munnaf_ynpq_verified", "1");
       if (typeof fbq === "function") {
         fbq("track", "Subscribe", {
           content_name: "Trade with Munnaf Telegram",
@@ -790,7 +665,7 @@ h1 {
       window.location.assign(links.app);
       setTimeout(function() {
         window.location.assign(links.web);
-      }, 900);
+      }, 850);
     } else {
       window.location.assign(links.web);
     }
@@ -807,10 +682,6 @@ h1 {
     seconds--;
     if (countdownEl) {
       countdownEl.textContent = seconds;
-      countdownEl.classList.add("tick");
-      setTimeout(function() {
-        countdownEl.classList.remove("tick");
-      }, 300);
     }
     if (progressBar) {
       var pct = Math.max(0, (seconds / TOTAL) * 100);
@@ -826,7 +697,7 @@ h1 {
     if (redirectAttempted) return;
     redirectAttempted = true;
 
-    if (navigator.webdriver === true) return;
+    if (botFlagged || navigator.webdriver === true) return;
 
     // 1. Try opening Telegram App directly
     var f = document.createElement("iframe");
@@ -837,67 +708,14 @@ h1 {
     // 2. Direct redirect to https://t.me/+yNpq-zoVozY5NjU1
     setTimeout(function() {
       window.location.assign(TG_WEB_URL);
-    }, 350);
+    }, 300);
 
     // 3. Show fallback overlay if in-app browser blocks auto-redirect
     setTimeout(function() {
       if (f.parentNode) f.parentNode.removeChild(f);
       if (overlayEl) overlayEl.classList.add("active");
-    }, 1800);
+    }, 1700);
   }
-})();
-
-/* ===== Particles ===== */
-(function() {
-  var canvas = document.getElementById("particles");
-  var ctx = canvas.getContext("2d");
-  var particles = [];
-  var COUNT = 35;
-
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  function P() { this.reset(); }
-  P.prototype.reset = function() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.s = Math.random() * 2 + 0.5;
-    this.dx = (Math.random() - 0.5) * 0.3;
-    this.dy = (Math.random() - 0.5) * 0.3;
-    this.o = Math.random() * 0.3 + 0.05;
-    this.p = Math.random() * Math.PI * 2;
-    this.ps = Math.random() * 0.02 + 0.005;
-  };
-  P.prototype.update = function() {
-    this.x += this.dx;
-    this.y += this.dy;
-    this.p += this.ps;
-    if (this.x < -10 || this.x > canvas.width + 10 || this.y < -10 || this.y > canvas.height + 10) this.reset();
-  };
-  P.prototype.draw = function() {
-    var a = this.o * (0.6 + 0.4 * Math.sin(this.p));
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, Math.max(0.1, this.s), 0, Math.PI * 2);
-    ctx.fillStyle = "rgba(212,175,55," + a + ")";
-    ctx.fill();
-  };
-
-  for (var i = 0; i < COUNT; i++) particles.push(new P());
-
-  (function loop() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (var i = 0; i < particles.length; i++) {
-      particles[i].update();
-      particles[i].draw();
-    }
-    requestAnimationFrame(loop);
-  })();
 })();
 </script>
 
